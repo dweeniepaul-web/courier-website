@@ -14,6 +14,5 @@ Database migrations are in `supabase/migrations/`.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/deploy-pages.yml` deploys the site from
-the `main` branch. Enable GitHub Pages with GitHub Actions as the build source
-in the repository settings.
+GitHub Pages is configured to publish the repository's `main` branch from the
+root directory. Commits to `main` are published automatically.
