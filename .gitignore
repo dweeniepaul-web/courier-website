@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+DSwiftMovement-site.zip
+.vscode/
+supabase/migrations/20261208140200_set_admin_app_metadata.sql

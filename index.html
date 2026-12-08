@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DSwiftMovement Courier Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h2 class="logo">DSwiftMovement</h2>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#tracking">Track Package</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#booking" class="nav-btn">Book Delivery</a>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="truck-scene" aria-hidden="true">
+      <svg class="courier-truck" viewBox="0 0 680 300" role="presentation">
+        <ellipse cx="345" cy="266" rx="300" ry="19" fill="#05070a" opacity=".55"/>
+        <path d="M66 54h365a17 17 0 0 1 17 17v158H49V71a17 17 0 0 1 17-17Z" fill="#f3f5f7"/>
+        <path d="M66 54h365a17 17 0 0 1 17 17v12H49V71a17 17 0 0 1 17-17Z" fill="#ff7900"/>
+        <path d="M49 220h399v18H49z" fill="#cbd2d9"/>
+        <path d="M448 122h99l78 75v41H448z" fill="#ff7900"/>
+        <path d="M465 139h70l54 52H465z" fill="#bde3f7"/>
+        <path d="M473 147h57l44 43H473z" fill="#355b70"/>
+        <path d="M448 197h166v18H448z" fill="#d95f00"/>
+        <path d="M547 123v75h78l-78-75Z" fill="#e56d00"/>
+        <rect x="454" y="207" width="31" height="9" rx="4" fill="#ffe2a8"/>
+        <rect x="588" y="207" width="24" height="9" rx="4" fill="#ffe2a8"/>
+        <circle cx="158" cy="242" r="37" fill="#18202a"/>
+        <circle cx="158" cy="242" r="18" fill="#aeb7c1"/>
+        <circle cx="158" cy="242" r="7" fill="#47515c"/>
+        <circle cx="527" cy="242" r="37" fill="#18202a"/>
+        <circle cx="527" cy="242" r="18" fill="#aeb7c1"/>
+        <circle cx="527" cy="242" r="7" fill="#47515c"/>
+        <text x="239" y="147" text-anchor="middle" fill="#17212b" font-family="Arial, sans-serif" font-size="31" font-weight="700">DSwiftMovement</text>
+        <path d="M133 164h212" stroke="#ff7900" stroke-width="7" stroke-linecap="round"/>
+        <text x="239" y="194" text-anchor="middle" fill="#5b6670" font-family="Arial, sans-serif" font-size="17" letter-spacing="4">COURIER SERVICE</text>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <p class="tagline">FAST • SAFE • RELIABLE</p>
+      <h1>Your Package,<br>
+        Our <span>Priority.</span>
+      </h1>
+      <p>
+        Delivering your packages safely and quickly
+        to your doorstep. We make shipping simple.
+      </p>
+
+      <a href="#booking" class="main-btn">
+        Send a Package →
+      </a>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <h2>Our Services</h2>
+    <div class="services">
+      <div class="service-card">
+        <h3>Local Delivery</h3>
+        <p>Fast deliveries within your city.</p>
+      </div>
+      <div class="service-card">
+        <h3>Express Delivery</h3>
+        <p>Priority shipping for urgent packages.</p>
+      </div>
+      <div class="service-card">
+        <h3>International Shipping</h3>
+        <p>Shipping solutions across borders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracking" class="section tracking">
+    <h2>Track Your Package</h2>
+    <p>Enter your tracking number below.</p>
+
+    <div class="track-box">
+      <input id="trackingNumber"
+        placeholder="Enter tracking number">
+      <button onclick="trackPackage()">Track Now</button>
+    </div>
+
+    <p id="trackingResult"></p>
+  </section>
+
+  <section id="booking" class="section">
+    <h2>Book a Delivery</h2>
+
+    <form id="bookingForm">
+      <input id="sender" placeholder="Your name" required>
+      <input id="phone" placeholder="Phone number" required>
+      <input id="pickup" placeholder="Pickup location" required>
+      <input id="destination" placeholder="Delivery destination" required>
+      <input id="parcel" placeholder="Package description" required>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+
+    <p id="bookingResult"></p>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact Us</h2>
+    <p>Email: dswiftmovementcourier@yahoo.com</p>
+    <p>Phone: +19707048584</p>
+  </section>
+
+  <footer>
+    <p>© 2026 DSwiftMovement Courier Services.
+      All rights reserved.</p>
+  </footer>
+
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
