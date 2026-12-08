@@ -3,70 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Login | DSwiftMovement</title>
+  <title>Admin Dashboard | DSwiftMovement</title>
   <link rel="stylesheet" href="../style.css">
   <style>
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #111820;
-    }
-
-    .admin-login,
-    .admin-panel {
-      width: min(420px, calc(100% - 32px));
-      padding: 32px;
-      border-radius: 16px;
-      background: #ffffff;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
-    }
-
-    .admin-login h1,
-    .admin-panel h1 {
-      margin: 0 0 24px;
-      color: #17212b;
-    }
-
-    .admin-login form {
-      display: grid;
-      gap: 14px;
-    }
-
-    .admin-login input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 14px;
-      border: 1px solid #cbd2d9;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    .admin-login button,
-    .admin-panel button {
-      padding: 14px;
-      border: 0;
-      border-radius: 8px;
-      background: #ff7900;
-      color: #ffffff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-login button:disabled {
-      cursor: wait;
-      opacity: 0.7;
-    }
-
-    #adminMessage {
-      min-height: 20px;
-      margin: 12px 0 0;
-      color: #b42318;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
+    body { min-height: 100vh; display: block; background: #f3f5f7; color: #17212b; }
+    .admin-login { width: min(420px, calc(100% - 32px)); margin: 10vh auto; padding: 32px; border-radius: 16px; background: #fff; box-shadow: 0 18px 48px rgba(0,0,0,.18); }
+    .admin-login h1 { margin: 0 0 24px; color: #17212b; }
+    .admin-login form { display: grid; gap: 14px; }
+    .admin-login input { width: 100%; box-sizing: border-box; padding: 14px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 16px; }
+    .admin-login button, .admin-panel button { padding: 12px 18px; border: 0; border-radius: 8px; background: #ff7900; color: #fff; font-weight: 700; cursor: pointer; }
+    .admin-login button:disabled, .admin-panel button:disabled { cursor: wait; opacity: .7; }
+    #adminMessage { min-height: 20px; margin: 12px 0 0; color: #b42318; }
+    .admin-panel { width: min(1120px, calc(100% - 32px)); margin: 32px auto; }
+    .admin-topbar, .admin-user-actions, .dashboard-heading, .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .admin-topbar { padding-bottom: 24px; border-bottom: 1px solid #d8dee5; }
+    .admin-user-actions { flex-wrap: wrap; }
+    .admin-brand { color: #17212b; font-size: 20px; font-weight: 700; }
+    .admin-brand span { color: #ff7900; }
+    .admin-panel button.secondary { border: 1px solid #cbd2d9; background: #fff; color: #17212b; }
+    .dashboard-heading { margin: 32px 0 24px; }
+    .dashboard-heading h1 { margin: 0 0 6px; color: #17212b; font-size: clamp(26px, 4vw, 36px); }
+    .dashboard-heading p, .admin-identity { margin: 0; color: #5b6670; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-card, .recent-bookings { border: 1px solid #e0e5eb; border-radius: 12px; background: #fff; box-shadow: 0 4px 14px rgba(23,33,43,.04); }
+    .stat-card { padding: 20px; }
+    .stat-card span { display: block; margin-bottom: 12px; color: #5b6670; font-size: 14px; }
+    .stat-card strong { color: #17212b; font-size: 30px; }
+    .recent-bookings { overflow: hidden; }
+    .section-heading { padding: 20px 22px; border-bottom: 1px solid #e0e5eb; }
+    .section-heading h2 { margin: 0; color: #17212b; font-size: 20px; }
+    .dashboard-status { min-height: 20px; margin: 0; padding: 12px 22px; color: #5b6670; font-size: 14px; }
+    .dashboard-status.error { color: #b42318; }
+    .table-wrap { overflow-x: auto; }
+    .booking-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .booking-table th, .booking-table td { padding: 14px 18px; border-top: 1px solid #edf0f3; vertical-align: top; white-space: nowrap; }
+    .booking-table th { color: #5b6670; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+    .booking-table td { color: #263341; font-size: 14px; }
+    .booking-table td.route { min-width: 220px; white-space: normal; }
+    .status-badge { display: inline-block; padding: 5px 9px; border-radius: 999px; background: #fff1df; color: #9a4c00; font-size: 12px; font-weight: 700; }
+    .status-badge.delivered { background: #e7f6ec; color: #176b35; }
+    .status-badge.exception { background: #fdecec; color: #a32626; }
+    .empty-state { padding: 36px 20px; color: #5b6670; text-align: center; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-heading { align-items: flex-start; flex-direction: column; } }
+    @media (max-width: 480px) { .admin-panel { width: min(calc(100% - 24px), 1120px); margin: 20px auto; } .stats-grid { gap: 10px; } .stat-card { padding: 15px; } .stat-card strong { font-size: 25px; } .admin-identity { max-width: 150px; overflow-wrap: anywhere; text-align: right; } }
   </style>
 </head>
 <body>
@@ -80,10 +60,46 @@
     <p id="adminMessage" role="alert"></p>
   </main>
 
-  <main id="adminPanel" class="admin-panel" hidden>
-    <h1>Admin Dashboard</h1>
-    <p>Signed in as <strong id="adminIdentity"></strong></p>
-    <button id="adminLogout" type="button">Sign Out</button>
+  <main id="adminPanel" class="admin-panel" aria-label="Admin dashboard" hidden>
+    <header class="admin-topbar">
+      <div class="admin-brand">DSwiftMovement <span>Admin</span></div>
+      <div class="admin-user-actions">
+        <p class="admin-identity">Signed in as <strong id="adminIdentity"></strong></p>
+        <button id="adminLogout" class="secondary" type="button">Sign Out</button>
+      </div>
+    </header>
+
+    <section aria-labelledby="dashboardTitle">
+      <div class="dashboard-heading">
+        <div>
+          <h1 id="dashboardTitle">Delivery Dashboard</h1>
+          <p>Overview of your courier bookings and delivery progress.</p>
+        </div>
+        <button id="refreshDashboard" type="button">Refresh</button>
+      </div>
+
+      <p id="dashboardStatus" class="dashboard-status" role="status" aria-live="polite">Loading dashboard data...</p>
+
+      <div class="stats-grid" aria-label="Booking totals">
+        <article class="stat-card"><span>Total bookings</span><strong id="totalBookings">—</strong></article>
+        <article class="stat-card"><span>Received</span><strong id="receivedBookings">—</strong></article>
+        <article class="stat-card"><span>In transit</span><strong id="inTransitBookings">—</strong></article>
+        <article class="stat-card"><span>Out for delivery</span><strong id="outForDeliveryBookings">—</strong></article>
+        <article class="stat-card"><span>Delivered</span><strong id="deliveredBookings">—</strong></article>
+        <article class="stat-card"><span>Exceptions</span><strong id="exceptionBookings">—</strong></article>
+      </div>
+
+      <section class="recent-bookings" aria-labelledby="recentBookingsTitle">
+        <div class="section-heading"><h2 id="recentBookingsTitle">Recent bookings</h2></div>
+        <div class="table-wrap">
+          <table class="booking-table">
+            <thead><tr><th scope="col">Tracking number</th><th scope="col">Sender</th><th scope="col">Route</th><th scope="col">Status</th><th scope="col">Booked</th></tr></thead>
+            <tbody id="bookingRows"></tbody>
+          </table>
+          <p id="bookingsEmpty" class="empty-state" hidden>No bookings have been submitted yet.</p>
+        </div>
+      </section>
+    </section>
   </main>
 
   <script src="../supabase-config.js"></script>
