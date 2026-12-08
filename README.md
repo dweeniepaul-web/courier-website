@@ -11,6 +11,8 @@ The admin sign-in page is available at `/admin/`.
 
 Configure the project URL and publishable key in `supabase-config.js`.
 Database migrations are in `supabase/migrations/`.
+The admin dashboard reads booking totals and recent bookings through the
+admin-only `admin_dashboard` RPC. Apply its migration before using the dashboard.
 
 ## GitHub Pages
 
